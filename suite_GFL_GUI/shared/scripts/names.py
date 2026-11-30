@@ -898,4 +898,5 @@ fiberIdleTimeoutNumberPicker_pbIncrement_QPushButton = {"container": fiberIdleTi
 fiberIdleTimeoutNumberPicker_pbDecrement_QPushButton = {"container": fiberIdleTimeoutFrame_fiberIdleTimeoutNumberPicker_NumberPicker, "name": "pbDecrement", "type": "QPushButton", "visible": 1}
 fiberIdleTimeoutNumberPicker_lbValue_QLabel = {"container": fiberIdleTimeoutFrame_fiberIdleTimeoutNumberPicker_NumberPicker, "name": "lbValue", "type": "QLabel", "visible": 1}
 
->>>>>>> origin/main
+
+pulseModeWidget_saveButton_QPushButton_4 = {"container": modeWidget_PulseModeWidget_PulseModeWidget_2, "name": "saveButton", "type": "QPushButton", "visible": 1}

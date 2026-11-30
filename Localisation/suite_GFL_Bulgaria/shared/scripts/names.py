@@ -148,9 +148,9 @@ languagesFrame_pbBulgaria_QPushButton = {"container": centralWidget_languagesFra
 languagesFrame_pbCzech_QPushButton = {"container": centralWidget_languagesFrame_QFrame, "name": "pbCzech", "type": "QPushButton", "visible": 1}
 languagesFrame_pbDenmark_QPushButton = {"container": centralWidget_languagesFrame_QFrame, "name": "pbDenmark", "type": "QPushButton", "visible": 1}
 languagesFrame_pbDutch_QPushButton = {"container": centralWidget_languagesFrame_QFrame, "name": "pbDutch", "type": "QPushButton", "visible": 1}
-# encoding: UTF-8
 
-from objectmaphelper import *
+
+
 
 o_ScreenSwitcher = {"type": "ScreenSwitcher", "unnamed": 1, "visible": 1}
 loginScreen_LoginScreen = {"name": "LoginScreen", "type": "LoginScreen", "visible": 1, "window": o_ScreenSwitcher}

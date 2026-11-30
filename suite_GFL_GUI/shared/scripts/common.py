@@ -1330,7 +1330,7 @@ def verify_economy_type():
     return False
 def verify_economyc_type():
 
-
+    
     test.log("Checking System Type")
 
     clickButton(
@@ -1455,4 +1455,4 @@ def find_device_ini(runtime_path):
     return ini_path
 
 
->>>>>>> origin/main
+
