@@ -314,10 +314,6 @@ def main():
         164, 27, Qt.NoModifier, Qt.LeftButton
     )
 
-    # mouseClick(
-    #     waitForObject(names.averagePowerWidget_nameLabel_QLabel_2),
-    #     30, 10, Qt.NoModifier, Qt.LeftButton
-    # )
 
     mouseClick(
         waitForObject(names.pulseModeWidget_buttonsWidget_QWidget),

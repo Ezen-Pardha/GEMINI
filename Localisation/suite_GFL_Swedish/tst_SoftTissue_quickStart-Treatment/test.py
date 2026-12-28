@@ -4,13 +4,13 @@
 import names
 import openpyxl
 import re
-
 import os
- 
+
 TESTCASE_DIR = os.path.dirname(os.path.abspath(__file__))
- 
+
 EXCEL_PATH = os.path.abspath(
-    os.path.join( TESTCASE_DIR,
+    os.path.join(
+        TESTCASE_DIR,
         "..",
         "shared",
         "testdata",
@@ -18,17 +18,31 @@ EXCEL_PATH = os.path.abspath(
     )
 )
 
+WORKSHEET_NAME = "Treatment Modes"
 
+ENGLISH_COLUMN_INDEX = 1
+Swedish_COLUMN_INDEX = 24
 
 def normalize(text):
+
     if text is None:
         return ""
 
     text = str(text)
-    text = re.sub(r"<br\s*/?>", " ", text, flags=re.IGNORECASE)
+
+    text = re.sub(
+        r"<br\s*/?>",
+        " ",
+        text,
+        flags=re.IGNORECASE
+    )
+
     text = re.sub(r"<[^>]+>", " ", text)
+
     text = text.replace("\xa0", " ")
+
     text = " ".join(text.split())
+
     text = re.sub(r"\s*<\s*", "<", text)
     text = re.sub(r"\s*>\s*", ">", text)
 
@@ -36,6 +50,7 @@ def normalize(text):
 
 
 def get_object_text(obj):
+
     try:
         if not obj.visible:
             return ""
@@ -43,21 +58,32 @@ def get_object_text(obj):
         pass
 
     try:
+
         text = str(obj.text).strip()
 
         if text:
+
             text = re.sub(
-                r"<br\s*/?>", " ", text, flags=re.IGNORECASE
+                r"<br\s*/?>",
+                " ",
+                text,
+                flags=re.IGNORECASE
             )
+
             text = re.sub(r"<[^>]+>", " ", text)
+
             return " ".join(text.split()).strip()
+
     except Exception:
         pass
 
     return ""
 
 
+
+
 def get_screen_candidates(obj):
+
     candidates = []
 
     own_text = get_object_text(obj)
@@ -70,66 +96,87 @@ def get_screen_candidates(obj):
     except Exception:
         children = []
 
-    child_texts = []
-
     for child in children:
+
         child_text = get_object_text(child)
 
         if child_text:
-            child_texts.append(child_text)
             candidates.append(child_text)
 
-    # Combine adjacent child texts to support split labels.
-    for start in range(len(child_texts)):
-        combined = ""
-
-        for end in range(start, len(child_texts)):
-            if combined:
-                combined += " " + child_texts[end]
-            else:
-                combined = child_texts[end]
-
-            candidates.append(combined)
-
-    for child in children:
-        candidates.extend(get_screen_candidates(child))
+        candidates.extend(
+            get_screen_candidates(child)
+        )
 
     return candidates
 
 
+def is_dynamic_value(text):
+
+    text = str(text).strip()
+
+
+    if re.match(
+        r"^\d+(?:[.,]\d+)?\s*"
+        r"(?:J|Hz|W|μm|µm|mm|cm|s|min)$",
+        text,
+        re.IGNORECASE
+    ):
+        return True
+
+
+    if re.match(
+        r"^\d+\s*min\s*\d+\s*s$",
+        text,
+        re.IGNORECASE
+    ):
+        return True
+
+   
+
+    if not re.search(
+        r"[^\W\d_]",
+        text,
+        re.UNICODE
+    ):
+        return True
+
+    return False
+
+
 def main():
 
-    # LOGIN
 
-    # sendEvent( "QMoveEvent",
-    #     waitForObject(names.o_ScreenSwitcher),
-    #     28, 208, 534, 218
-    # )
-
-    clickButton(
-        waitForObject(names.numpad_pushButton_8_NumpadButton)
-    )
-    clickButton(
-        waitForObject(names.numpad_pushButton_8_NumpadButton)
-    )
-    clickButton(
-        waitForObject(names.numpad_pushButton_8_NumpadButton)
-    )
-    clickButton(
-        waitForObject(names.numpad_pushButton_8_NumpadButton)
-    )
-    clickButton(
-        waitForObject(names.mainFrame_okButton_QPushButton)
+    sendEvent(
+        "QMoveEvent",
+        waitForObject(names.o_ScreenSwitcher),
+        28, 208, 534, 218
     )
 
-    # CHANGE LANGUAGE TO Swedish
+    for i in range(4):
+
+        clickButton(
+            waitForObject(
+                names.numpad_pushButton_8_NumpadButton
+            )
+        )
 
     clickButton(
-        waitForObject(names.homeScreen_settingsButton_QPushButton)
+        waitForObject(
+            names.mainFrame_okButton_QPushButton
+        )
+    )
+
+
+    clickButton(
+        waitForObject(
+            names.homeScreen_settingsButton_QPushButton
+        )
     )
 
     clickTab(
-        waitForObject(names.settingsScreen_tbSystemInfo_TabWidget),
+        waitForObject(
+            names.settingsScreen_tbSystemInfo_TabWidget
+        ),
         "INFO"
     )
 
@@ -139,22 +186,21 @@ def main():
         )
     )
 
+    clickButton(waitForObject(names.languagesFrame_pbSwedish_QPushButton))
+    clickButton(waitForObject(names.buttonsFrame_acceptButton_QPushButton))
+
     clickButton(
-        waitForObject(names.languagesFrame_pbSwedish_QPushButton)
+        waitForObject(
+            names.settingsScreen_pbBack_QPushButton
+        )
     )
 
-    clickButton(
-        waitForObject(names.buttonsFrame_acceptButton_QPushButton)
-    )
+   
 
     clickButton(
-        waitForObject(names.settingsScreen_pbBack_QPushButton)
-    )
-
-    # OPEN SOFT TISSUE QUICK START
-
-    clickButton(
-        waitForObject(names.homeScreen_pbSoftTissueQuickStart_QToolButton)
+        waitForObject(
+            names.homeScreen_pbSoftTissueQuickStart_QToolButton
+        )
     )
 
     mouseClick(
@@ -162,7 +208,9 @@ def main():
             names.tabLeftMainPresets_leftPresetsView_PresetListView,
             "_1", 44166
         ),
-        467, 28, Qt.NoModifier, Qt.LeftButton
+        467, 28,
+        Qt.NoModifier,
+        Qt.LeftButton
     )
 
     mouseClick(
@@ -170,97 +218,164 @@ def main():
             names.tabRightMainPresets_rightPresetsView_PresetListView,
             "_1"
         ),
-        121, 80, Qt.NoModifier, Qt.LeftButton
+        121, 80,
+        Qt.NoModifier,
+        Qt.LeftButton
     )
 
     clickButton(
-        waitForObject(names.quickStartScreen_pbContinue_QPushButton)
+        waitForObject(
+            names.quickStartScreen_pbContinue_QPushButton
+        )
     )
 
     mouseClick(
-        waitForObject(names.recommendedFiberWarningDialog_mainFrame_QFrame),
-        539, 43, Qt.NoModifier, Qt.LeftButton
+        waitForObject(
+            names.recommendedFiberWarningDialog_mainFrame_QFrame
+        ),
+        539, 43,
+        Qt.NoModifier,
+        Qt.LeftButton
     )
 
     clickButton(
-        waitForObject(names.mainFrame_okButton_QPushButton_2)
+        waitForObject(
+            names.mainFrame_okButton_QPushButton_2
+        )
     )
 
     mouseClick(
-        waitForObject(names.leftPedalWidget_wdPresetTabs_TabWidget),
-        497, 44, Qt.NoModifier, Qt.LeftButton
+        waitForObject(
+            names.leftPedalWidget_wdPresetTabs_TabWidget
+        ),
+        497, 44,
+        Qt.NoModifier,
+        Qt.LeftButton
     )
 
     mouseClick(
-        waitForObject(names.rightPedalWidget_wdPresetTabs_TabWidget),
-        98, 44, Qt.NoModifier, Qt.LeftButton
+        waitForObject(
+            names.rightPedalWidget_wdPresetTabs_TabWidget
+        ),
+        98, 44,
+        Qt.NoModifier,
+        Qt.LeftButton
     )
 
     mouseClick(
-        waitForObject(names.treatmentScreen_bottomBar_QFrame),
-        890, 65, Qt.NoModifier, Qt.LeftButton
+        waitForObject(
+            names.treatmentScreen_bottomBar_QFrame
+        ),
+        890, 65,
+        Qt.NoModifier,
+        Qt.LeftButton
     )
 
     snooze(1)
 
-    # LOAD EXCEL
-
+  
     try:
+
+        if not os.path.exists(EXCEL_PATH):
+
+            test.fail(
+                "FAIL: Excel file not found: " + EXCEL_PATH
+            )
+            return
+
         workbook = openpyxl.load_workbook(
             EXCEL_PATH,
             data_only=True,
             read_only=True
         )
 
-        if "Treatment Modes" not in workbook.sheetnames:
+        if WORKSHEET_NAME not in workbook.sheetnames:
+
             test.fail(
                 "FAIL: Treatment Modes worksheet not found in Excel"
             )
+
             workbook.close()
             return
 
-        sheet = workbook["Treatment Modes"]
+        sheet = workbook[WORKSHEET_NAME]
 
     except Exception as error:
-        test.fail("FAIL: Unable to load Excel: " + str(error))
+
+        test.fail(
+            "FAIL: Unable to load Excel: " + str(error)
+        )
         return
 
+    # ==============================================
     # LOAD Swedish STRINGS FROM EXCEL
-    # Column B = English
-    # Column E = Swedish
+    # ==============================================
 
     excel_strings = {}
 
-    for row in sheet.iter_rows(min_row=2, values_only=True):
+    try:
 
-        if len(row) < 5:
-            continue
+        for row in sheet.iter_rows(
+            min_row=2,
+            values_only=True
+        ):
 
-        english = row[1]
-        Swedish = row[24]
-
-        if english is None or Swedish is None:
-            continue
-
-        english = str(english).strip()
-        Swedish = str(Swedish).strip()
-
-        normalized_Swedish = normalize(Swedish)
-
-        if english and normalized_Swedish:
-            excel_strings.setdefault(
-                normalized_Swedish,
-                {
-                    "english": english,
-                    "Swedish": Swedish
-                }
+            required_index = max(
+                ENGLISH_COLUMN_INDEX,
+                Swedish_COLUMN_INDEX
             )
 
-    workbook.close()
+            if len(row) <= required_index:
+                continue
 
-    # GET CURRENT TREATMENT SCREEN
+            english = row[ENGLISH_COLUMN_INDEX]
+            Swedish = row[Swedish_COLUMN_INDEX]
+
+            if english is None or Swedish is None:
+                continue
+
+            english = str(english).strip()
+            Swedish = str(Swedish).strip()
+
+            normalized_Swedish = normalize(Swedish)
+
+            if english and normalized_Swedish:
+
+                excel_strings.setdefault(
+                    normalized_Swedish,
+                    {
+                        "english": english,
+                        "Swedish": Swedish
+                    }
+                )
+
+        workbook.close()
+
+    except Exception as error:
+
+        workbook.close()
+
+        test.fail(
+            "FAIL: Error reading Excel translations: "
+            + str(error)
+        )
+        return
+
+    if not excel_strings:
+
+        test.fail(
+            "FAIL: No Swedish translations loaded from Excel. "
+            "Check the configured Excel column."
+        )
+        return
+
+    test.log(
+        "INFO: Swedish translations loaded from Excel: "
+        + str(len(excel_strings))
+    )
 
     try:
+
         screen = waitForObject(
             names.treatmentScreen_bottomBar_QFrame
         )
@@ -268,57 +383,94 @@ def main():
         candidates = get_screen_candidates(screen)
 
         try:
+
             parent = object.parent(screen)
-            candidates.extend(get_screen_candidates(parent))
+
+            candidates.extend(
+                get_screen_candidates(parent)
+            )
+
         except Exception:
             pass
 
     except Exception as error:
+
         test.fail(
             "FAIL: Unable to collect Treatment screen strings: "
             + str(error)
         )
         return
 
-    # INCLUDE RECORDED SCREEN OBJECTS
 
     recorded_objects = [
+
         names.leftPedalWidget_wdPresetTabs_TabWidget,
+
         names.rightPedalWidget_wdPresetTabs_TabWidget,
+
         names.treatmentScreen_bottomBar_QFrame
+
     ]
 
     for object_name in recorded_objects:
+
         try:
+
             obj = waitForObject(object_name)
-            candidates.extend(get_screen_candidates(obj))
+
+            candidates.extend(
+                get_screen_candidates(obj)
+            )
+
         except Exception:
             pass
 
+    # ==============================================
     # NORMALIZE AND REMOVE DUPLICATES
+    # ==============================================
 
     unique_candidates = {}
 
     for candidate in candidates:
+
         candidate = str(candidate).strip()
+
         normalized = normalize(candidate)
 
         if normalized:
-            unique_candidates.setdefault(normalized, candidate)
 
+            unique_candidates.setdefault(
+                normalized,
+                candidate
+            )
+
+    test.log(
+        "INFO: Total unique screen strings collected: "
+        + str(len(unique_candidates))
+    )
+
+    # ==============================================
     # MATCH SCREEN STRINGS AGAINST EXCEL
+    # ==============================================
 
     matches = {}
+
     missing_strings = set()
+
+    ignored_count = 0
 
     for normalized_candidate, original_candidate in (
         unique_candidates.items()
     ):
 
-        # Ignore strings containing only numbers or symbols.
+        # Ignore dynamic values.
 
-        if not re.search(r"[^\W\d_]", original_candidate, re.UNICODE):
+        if is_dynamic_value(original_candidate):
+
+            ignored_count += 1
             continue
+
+        # Match individual screen strings.
 
         if normalized_candidate in excel_strings:
 
@@ -327,12 +479,15 @@ def main():
             matches[normalized_candidate] = data
 
         else:
-            # Screen string is visible but absent from Swedish Excel.
+
             missing_strings.add(original_candidate)
 
+    # ==============================================
     # REPORT MATCHED STRINGS
+    # ==============================================
 
     pass_count = 0
+
     fail_count = 0
 
     for key in sorted(matches):
@@ -348,9 +503,10 @@ def main():
 
         pass_count += 1
 
-    # REPORT STRINGS MISSING FROM EXCEL
-
-    for missing in sorted(missing_strings, key=str.casefold):
+    for missing in sorted(
+        missing_strings,
+        key=str.casefold
+    ):
 
         test.fail(
             "FAIL: Visible screen string missing from Swedish Excel: "
@@ -359,26 +515,39 @@ def main():
 
         fail_count += 1
 
-    # FINAL RESULT
+    test.log(
+        "INFO: Dynamic values ignored: "
+        + str(ignored_count)
+    )
+
+    test.log(
+        "INFO: Matched translations: "
+        + str(pass_count)
+    )
+
+    test.log(
+        "INFO: Missing translations: "
+        + str(fail_count)
+    )
 
     if pass_count > 0 and fail_count == 0:
 
         test.passes(
-            "Swedish SOFT TISSUE QUICK START LOCALIZATION VALIDATION PASSED"
+            "Swedish SOFT TISSUE QUICK START "
+            "LOCALIZATION VALIDATION PASSED"
             + " | Matched: " + str(pass_count)
-            + " | Missing from Excel: 0"
+            + " | Missing: 0"
+            + " | Dynamic values ignored: "
+            + str(ignored_count)
         )
 
     else:
 
         test.fail(
-            "Swedish SOFT TISSUE QUICK START LOCALIZATION VALIDATION FAILED"
+            "Swedish SOFT TISSUE QUICK START "
+            "LOCALIZATION VALIDATION FAILED"
             + " | Matched: " + str(pass_count)
-            + " | Missing from Excel: " + str(fail_count)
+            + " | Missing: " + str(fail_count)
+            + " | Dynamic values ignored: "
+            + str(ignored_count)
         )
-
-
-
-
-
-

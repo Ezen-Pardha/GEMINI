@@ -16,7 +16,6 @@ EXCEL_PATH = os.path.abspath(
     )
 )
 
-# EXCEL_PATH = "/home/ntc/Test_Automation_Gemini/Localisation/suite_GFL_Czech/tst_Home Screen/testdata/Gemini Split strings.xlsx"
 SHEET_NAME = "Treatment Modes"
 
 
@@ -145,7 +144,6 @@ def main():
         waitForObject(names.settingsScreen_pbBack_QPushButton)
     )
 
-    # OPEN STONE QUICK START
 
     clickButton(
         waitForObject(names.homeScreen_pbStoneQuickStart_QToolButton)
@@ -171,7 +169,6 @@ def main():
         waitForObject(names.quickStartScreen_pbContinue_QPushButton)
     )
 
-    # TREATMENT SCREEN
 
     mouseClick(
         waitForObject(
@@ -202,8 +199,6 @@ def main():
 
     snooze(1)
 
-    # READ EXCEL
-
     try:
         workbook = openpyxl.load_workbook(
             EXCEL_PATH,
@@ -227,10 +222,6 @@ def main():
         )
         return
 
-    # LOAD Poland TRANSLATIONS
-    # Column A = Trace ID
-    # Column B = English
-    # Column E = Poland
 
     excel_strings = {}
 
@@ -264,7 +255,7 @@ def main():
 
     workbook.close()
 
-    # COLLECT VISIBLE SCREEN STRINGS
+   
 
     screen_candidates = []
 
@@ -277,7 +268,6 @@ def main():
             get_screen_candidates(screen)
         )
 
-        # Include the parent and its visible descendants.
 
         try:
             parent = object.parent(screen)
@@ -294,7 +284,7 @@ def main():
         )
         return
 
-    # CHECK RECORDED SCREEN OBJECTS
+  
 
     recorded_objects = [
         names.pulseModeWidget_averagePowerWidget_ParameterWithEnumerableValueWidget,
@@ -314,7 +304,7 @@ def main():
         except Exception:
             pass
 
-    # REMOVE EMPTY STRINGS AND DUPLICATES
+    
 
     unique_candidates = {}
 
@@ -330,7 +320,7 @@ def main():
             normalized_candidate, candidate
         )
 
-    # MATCH SCREEN STRINGS AGAINST EXCEL
+    
 
     matched_strings = {}
     missing_strings = set()
@@ -339,7 +329,6 @@ def main():
         unique_candidates.items()
     ):
 
-        # Ignore strings containing only numbers or symbols.
 
         if not re.search(r"[A-Za-zÀ-ž]", original_candidate):
             continue
@@ -351,11 +340,11 @@ def main():
             matched_strings[normalized_candidate] = data
 
         else:
-            # Visible text is not present in the Poland Excel column.
+            
 
             missing_strings.add(original_candidate)
 
-    # REPORT MATCHED STRINGS
+   
 
     pass_count = 0
     fail_count = 0
@@ -373,7 +362,7 @@ def main():
 
         pass_count += 1
 
-    # REPORT STRINGS MISSING FROM EXCEL
+    
 
     for missing in sorted(missing_strings, key=str.casefold):
 
@@ -384,7 +373,7 @@ def main():
 
         fail_count += 1
 
-    # FINAL RESULT
+ 
 
     if pass_count > 0 and fail_count == 0:
 

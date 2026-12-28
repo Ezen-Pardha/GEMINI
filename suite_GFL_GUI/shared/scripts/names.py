@@ -1312,3 +1312,7 @@ softwareUpdateTab_proceduresUpdatePanel_UpdatePanel = {"container": qt_tabwidget
 proceduresUpdatePanel_VersionLabel_QLabel = {"container": softwareUpdateTab_proceduresUpdatePanel_UpdatePanel, "name": "VersionLabel", "type": "QLabel", "visible": 1}
 frequencyWidget_incrementButton_QPushButton_2 = {"container": pulseModeWidget_frequencyWidget_ParameterSettingsWidget_2, "name": "incrementButton", "type": "QPushButton", "visible": 1}
 
+valueLabelBackgroundWithQuantityText_valueLabel_QLabel_6 = {"container": averagePowerWidget_valueLabelBackgroundWithQuantityText_QuantityLabel, "name": "valueLabel", "type": "QLabel", "visible": 1}
+valueDrum_Cylinder_5 = {"container": pulseEnergyWidget_valueDrum_Drum_2, "type": "Cylinder", "unnamed": 1, "visible": 1}
+centralWidget_lbOperation_QLabel = {"container": centralWidget_QFrame_3, "name": "lbOperation", "type": "QLabel", "visible": 1}
+frame_glowingModeButton_AimingBeamModeButton = {"container": centralWidget_frame_QFrame, "name": "glowingModeButton", "type": "AimingBeamModeButton", "visible": 1}
